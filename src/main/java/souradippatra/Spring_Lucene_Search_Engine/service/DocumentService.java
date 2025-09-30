@@ -23,6 +23,12 @@ public class DocumentService {
         this.luceneService = luceneService;
     }
 
+    public DocumentEntity getById(Long id) throws Exception {
+        return repository.findById(id)
+            .orElseThrow(() -> new Exception("Document not found with id " + id));
+    }
+
+
     @Transactional
     public DocumentEntity addDocument(DocumentRequest request) throws Exception {
         DocumentEntity entity = DocumentEntity.builder()

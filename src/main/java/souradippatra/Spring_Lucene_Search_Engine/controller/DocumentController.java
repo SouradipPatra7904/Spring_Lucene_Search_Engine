@@ -13,6 +13,7 @@ import souradippatra.Spring_Lucene_Search_Engine.dto.DocumentRequest;
 import souradippatra.Spring_Lucene_Search_Engine.entity.DocumentEntity;
 import souradippatra.Spring_Lucene_Search_Engine.service.DocumentService;
 
+
 @RestController
 @RequestMapping("/api/documents")
 public class DocumentController {
