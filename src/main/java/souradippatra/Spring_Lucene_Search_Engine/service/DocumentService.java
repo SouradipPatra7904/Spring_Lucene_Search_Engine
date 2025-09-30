@@ -1,5 +1,8 @@
 package souradippatra.Spring_Lucene_Search_Engine.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import souradippatra.Spring_Lucene_Search_Engine.dto.DocumentRequest;
@@ -34,8 +37,16 @@ public class DocumentService {
         return saved;
     }
 
-    public List<DocumentEntity> search(String query, int limit) throws Exception {
-        List<Long> ids = luceneService.searchDocuments(query, limit);
-        return repository.findAllById(ids).stream().toList();
+    public Page<DocumentEntity> search(String query, Pageable pageable) throws Exception {
+        List<Long> ids = luceneService.searchDocuments(query, pageable.getPageSize());
+        List<DocumentEntity> docs = repository.findAllById(ids);
+
+        // Manual paging is required since Lucene returns a flat list
+        int start = (int) pageable.getOffset();
+        int end = Math.min(start + pageable.getPageSize(), docs.size());
+        List<DocumentEntity> pagedDocs = docs.subList(start, end);
+
+        return new PageImpl<>(pagedDocs, pageable, docs.size());
     }
+
 }
